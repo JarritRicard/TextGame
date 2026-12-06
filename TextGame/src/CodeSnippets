@@ -1,0 +1,38 @@
+//        System.out.println("Welcome to Escape the Castle!");
+//        showMenu();
+//        System.out.println("Choose an option from above");
+//        Player player = new Player();
+//        while (!(sInput.equals("4")))
+//        {
+//            sInput = input.nextLine();
+//
+//            switch (sInput) {
+//                case "1" ->
+//                {
+//                    lookAround();
+//                    showMenu();
+//                }
+//                case "2" ->
+//                {
+//                    lockedDoor();
+//                    showMenu();
+//                }
+//                case "3" ->
+//                {
+//
+//                }
+//                case "4" -> System.out.println("Thanks for playing");
+//                default -> System.out.println("Please enter 1, 2, or 3.");
+//            }
+    ////            player.pickUpKey();
+    ////            System.out.println(player.hasKey);
+//        }
+//    }
+
+SHOW MENU
+//        System.out.println("1. Look around");
+//        System.out.println("2. Open the door");
+//        System.out.println("3. Go to Desk");
+//        System.out.println("4. Quit");
+
+What does Log point mean and why would it replace println??
