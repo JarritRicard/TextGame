@@ -25,8 +25,43 @@ public class MasterUtils
      */
     public static void insertionSort(ArrayList<String> alVals)
     {
+        bubbleSort(alVals);
         // TODO: write this method (read the Javadoc and HINTs above first)
-        throw new UnsupportedOperationException("TODO: insertionSort");
+//        throw new UnsupportedOperationException("TODO: insertionSort");
+    }
+
+    /**
+     * [Self-Practice]
+     * Bubble Sort is a sort on an ArrayList of Strings, alphabetically
+     * "Torch".compareTo("Silver Dagger") > 0
+     * @param alVals
+     */
+    public static void bubbleSort(ArrayList<String> alVals)
+    {
+        for (int nEnd = alVals.size() - 1; nEnd > 0; nEnd--)
+        {
+            for (int i = 0; i < nEnd; i++)
+            {
+                if (alVals.get(i + 1).compareToIgnoreCase(alVals.get(i)) < 0)
+                {
+                    swap(alVals, i, i + 1);
+                }
+            }
+        }
+    }
+
+    /**
+     * Using ArrayList.get(int Index) (reads) and ArrayList.set(int Index, "element to set") (writes) to swap String Elements within
+     * an Array list
+     * @param alVals String Array being passed in
+     * @param nPos1 Index of the first String Value to be swapped into nPos2
+     * @param nPos2 Index of the second String Value to be swapped into nPos1
+     */
+    public static void swap(ArrayList<String> alVals, int nPos1, int nPos2)
+    {
+        String sTemp = alVals.get(nPos1);
+        alVals.set(nPos1, alVals.get(nPos2));
+        alVals.set(nPos2, sTemp);
     }
 
     /**
@@ -118,10 +153,54 @@ public class MasterUtils
      */
     public static int[] genRandomUnique(int nSize, int nLower, int nUpper)
     {
+        if (nUpper - nLower < nSize)
+        {
+            return null;
+        }
+        int[] naReturn = new int[nSize];
+        for (int i = 0; i < naReturn.length;)
+        {
+
+            int nValue = (int) (Math.random() * (nUpper - nLower) + nLower);
+            boolean isUsed = false;
+
+            for (int nFilledCount = 0; nFilledCount < i; nFilledCount++)
+            {
+                if (naReturn[nFilledCount] == nValue)
+                {
+                    isUsed = true;
+                }
+            }
+            if(!isUsed)
+            {
+                naReturn[i++] = nValue;
+            }
+        }
+        return naReturn;
         // TODO: write this method (read the Javadoc and HINTs above first)
-        throw new UnsupportedOperationException("TODO: genRandomUnique");
+//        throw new UnsupportedOperationException("TODO: genRandomUnique");
     }
 
+    /**
+     * [Self-Made YAY]
+     * Linear search on a 1D integer array, returns the index{i} of the searched value{nSearch}
+     * returns -1 if the value does not exist in the array
+     * @param naVals array being passed into the method
+     * @param nSearch int value being passed into the method
+     * @return {i} or {-1}
+     */
+
+    public static int linSearch(int[] naVals, int nSearch)
+    {
+        for (int i = 0; i < naVals.length; i++)
+        {
+            if (naVals[i] == nSearch)
+            {
+                return i;
+            }
+        }
+        return -1;
+    }
     /**
      * [PRACTICE]
      * Linear search on a 2D String array. Returns {row, col} of the first match
@@ -132,8 +211,22 @@ public class MasterUtils
      */
     public static int[] linSearch(String[][] saGrid, String sSearch)
     {
+//        int nIndexReturn = 0;
+//        int nReturnRow = -1;
+//        int nReturnCol = -1;
+        for (int i = 0; i < saGrid.length; i++)
+        {
+            for (int j = 0; j < saGrid[i].length; j++)
+            {
+                if (saGrid[i][j].equals(sSearch))
+                {
+                    return new int[] {i, j};
+                }
+            }
+        }
+        return new int[] {-1, -1};
         // TODO: write this method (read the Javadoc and HINTs above first)
-        throw new UnsupportedOperationException("TODO: linSearch");
+//        throw new UnsupportedOperationException("TODO: linSearch");
     }
 
     /**

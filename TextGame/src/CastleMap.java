@@ -109,8 +109,31 @@ public class CastleMap
      */
     public boolean move(String sDirection)
     {
+        int nNewRow = nRow;
+        int nNewCol = nCol;
+
+        switch (sDirection.toLowerCase())
+        {
+            case "south" -> nNewRow++;
+            case "north" -> nNewRow--;
+            case "east" -> nNewCol++;
+            case "west" -> nNewCol--;
+            default -> {
+                return false;
+            }
+        }
+        if (nNewRow < 0 || nNewRow >= saRooms.length || nNewCol < 0 || saRooms[nNewRow].length <= nNewCol)
+        {
+            return false;
+        }
+        else
+        {
+            nRow = nNewRow;
+            nCol = nNewCol;
+            return true;
+        }
         // TODO: write this method (read the Javadoc and HINTs above first)
-        throw new UnsupportedOperationException("TODO: move");
+//        throw new UnsupportedOperationException("TODO: move");
     }
 
     /**
@@ -126,8 +149,26 @@ public class CastleMap
      */
     public String mapToString()
     {
+        StringBuilder sOutput = new StringBuilder();
+
+        for (int i = 0; i < saRooms.length; i++)
+        {
+            for (int j = 0; j < saRooms[i].length; j++)
+            {
+                if (nRow == i && nCol == j)
+                {
+                    sOutput.append(String.format("%-12s", "[X]"));
+                }
+                else
+                {
+                    sOutput.append(String.format("%-12s", saRooms[i][j]));
+                }
+            }
+            sOutput.append("\n");
+        }
+        return sOutput.toString();
         // TODO: write this method (read the Javadoc and HINTs above first)
-        throw new UnsupportedOperationException("TODO: mapToString");
+//        throw new UnsupportedOperationException("TODO: mapToString");
     }
 
     /**

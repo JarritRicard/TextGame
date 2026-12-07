@@ -153,6 +153,7 @@ public class Main {
             {
                 System.out.println("[TODO] " + e.getMessage() + " is not written yet. Write it, then try again.");
             }
+            pause();
         }
     }
 
@@ -210,6 +211,12 @@ public class Main {
                         On the east wall, there is a desk with an ornate key
                         The West wall is barren stone with no cracks or imperfections""");
         hasLookedAround = true;
+    }
+
+    public static void pause()
+    {
+        System.out.println("\n(Press Enter to continue)");
+        input.nextLine();
     }
 
     public static void lockedDoor()
