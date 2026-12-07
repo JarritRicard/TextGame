@@ -1,7 +1,6 @@
 import java.util.ArrayList;
 
 public class Player {
-//     boolean hasKey = false;
      int health = 100;
      int strength = 1;
      int defense = 5;
@@ -16,7 +15,6 @@ public class Player {
     {
         if (!inventory.contains("Ornate Key"))
         {
-//            hasKey = true;
             System.out.println("You picked up the Key");
             inventory.add("Ornate Key");
         }
@@ -24,5 +22,21 @@ public class Player {
         {
             System.out.println("You already have the key");
         }
+    }
+
+    /**
+     * [PRACTICE]
+     * Returns a DEEP copy of this player for "Save checkpoint": a new Player with the same
+     * numbers and a NEW ArrayList holding the same item names.
+     * TRAP: copy.inventory = this.inventory; is a SHALLOW copy. Both players then share one
+     * list, so picking something up after saving also changes the save.
+     * HINT: Player copy = new Player(); copy each field; then copy.inventory = new ArrayList<>();
+     * and add every item from this.inventory.
+     * @return an independent copy of this player
+     */
+    public Player makeCheckpoint()
+    {
+        // TODO: write this method (read the Javadoc and HINTs above first)
+        throw new UnsupportedOperationException("TODO: makeCheckpoint");
     }
 }
