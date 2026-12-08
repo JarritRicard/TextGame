@@ -51,6 +51,26 @@ public class MasterUtils
     }
 
     /**
+     * [Self-Practice]
+     * Sorts an ArrayList by repeatedly finding the minimum element (ascending) from the
+     * unsorted part and putting it at the beginning
+     * Step 1: ArrayList alVals with N size
+     * Step 2: Initialize i = 0
+     * Step 3: If (i < N - 1) "Check for any element within the array list where j > i AND ArrayList[j] < ArrayList[i]
+     * then swap ArrayList[i] and ArrayList[j]</>
+     * @param alVals
+     */
+    public static void selectionSort(ArrayList<String> alVals)
+    {
+        int alLength = alVals.size() - 1;
+
+        for (int i = 0; i < alLength; i++)
+        {
+            //stopped here
+        }
+    }
+
+    /**
      * Using ArrayList.get(int Index) (reads) and ArrayList.set(int Index, "element to set") (writes) to swap String Elements within
      * an Array list
      * @param alVals String Array being passed in
@@ -158,6 +178,7 @@ public class MasterUtils
             return null;
         }
         int[] naReturn = new int[nSize];
+
         for (int i = 0; i < naReturn.length;)
         {
 
@@ -238,8 +259,19 @@ public class MasterUtils
      */
     public static int maxIndex(int[] naVals)
     {
+        int nMax = naVals[0];
+        int nPos = 0;
+        for (int i = 1; i < naVals.length; i++)
+        {
+            if (nMax < naVals[i])
+            {
+                nMax = naVals[i];
+                nPos = i;
+            }
+        }
+        return nPos;
         // TODO: write this method (read the Javadoc and HINTs above first)
-        throw new UnsupportedOperationException("TODO: maxIndex");
+//        throw new UnsupportedOperationException("TODO: maxIndex");
     }
 
     /**
@@ -252,8 +284,15 @@ public class MasterUtils
      */
     public static int[] append(int[] naVals, int nNewElem)
     {
+        int[] naReturn = new int[naVals.length + 1];
+        for (int i = 0; i < naVals.length; i++)
+        {
+            naReturn[i] = naVals[i];
+        }
+        naReturn[naVals.length] = nNewElem;
+        return naReturn;
         // TODO: write this method (read the Javadoc and HINTs above first)
-        throw new UnsupportedOperationException("TODO: append");
+//        throw new UnsupportedOperationException("TODO: append");
     }
 
     /**
@@ -266,8 +305,18 @@ public class MasterUtils
      */
     public static int[] subArray(int[] naVals, int nStart, int nEnd)
     {
+        if (naVals.length < (nEnd - nStart))
+        {
+            return null;
+        }
+        int[] naReturn = new int[nEnd - nStart];
+        for (int i = 0; i < naReturn.length; i++)
+        {
+            naReturn[i] = naVals[nStart++];
+        }
+        return naReturn;
         // TODO: write this method (read the Javadoc and HINTs above first)
-        throw new UnsupportedOperationException("TODO: subArray");
+//        throw new UnsupportedOperationException("TODO: subArray");
     }
 
     /**
@@ -280,8 +329,28 @@ public class MasterUtils
      */
     public static void merge(int[] naVals1, int[] naVals2, int[] naResult)
     {
+        int nIndex1 = 0, nIndex2 = 0, nIndexR = 0;
+        while (nIndex1 < naVals1.length && nIndex2 < naVals2.length)
+        {
+            if (naVals1[nIndex1] >= naVals2[nIndex2])
+            {
+                naResult[nIndexR++] = naVals2[nIndex2++];
+            }
+            else
+            {
+                naResult[nIndexR++] = naVals1[nIndex1++];
+            }
+        }
+        while (nIndex1 < naVals1.length)
+        {
+            naResult[nIndexR++] = naVals1[nIndex1++];
+        }
+        while (nIndex2 < naVals2.length)
+        {
+            naResult[nIndexR++] = naVals2[nIndex2++];
+        }
         // TODO: write this method (read the Javadoc and HINTs above first)
-        throw new UnsupportedOperationException("TODO: merge");
+//        throw new UnsupportedOperationException("TODO: merge");
     }
 
     /**
