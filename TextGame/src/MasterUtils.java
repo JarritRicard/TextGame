@@ -158,6 +158,7 @@ public class MasterUtils
             return null;
         }
         int[] naReturn = new int[nSize];
+
         for (int i = 0; i < naReturn.length;)
         {
 
