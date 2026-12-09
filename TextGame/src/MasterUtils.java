@@ -88,14 +88,36 @@ public class MasterUtils
      * [PRACTICE]
      * Sorts by length (shortest first), then alphabetically for equal lengths.
      * ["Torch", "Key", "Ale", "Dagger"] becomes ["Ale", "Key", "Torch", "Dagger"].
-     * HINT: any sort you like. Write the "comes after" test first:
+     * HINT: any sort you like. Write the "comes after" test first:longer, OR same length AND compareTo greater than 0.
+     *    Scenario	                    Return Value	                        Example
+     *    stringA comes first	       Negative (< 0)	               "apple".compareTo("banana") → -1
+     *    stringB comes first	       Positive (> 0)	               "banana".compareTo("apple") → 1
+     *    Both strings are equal	Zero        (0)	                       "apple".compareTo("apple") → 0
      * longer, OR same length AND compareTo greater than 0.
      * @param alVals the list to sort (changed in place)
      */
     public static void sortByLenOrdered(ArrayList<String> alVals)
     {
         // TODO: write this method (read the Javadoc and HINTs above first)
-        throw new UnsupportedOperationException("TODO: sortByLenOrdered");
+        int nEnd = alVals.size() - 1;
+        while (nEnd > 0)
+        {
+            int nLargeIndex = 0;
+            int nMax = alVals.get(nLargeIndex).length();
+
+            for(int i = 1; i <= nEnd; i++)
+            {
+                int nLen = alVals.get(i).length();
+                if (nLen > nMax || nLen == nMax && alVals.get(i).compareTo(alVals.get(nLargeIndex)) > 0)
+                {
+                    nLargeIndex = i;
+                    nMax = nLen;
+                }
+            }
+            swap(alVals, nLargeIndex, nEnd--);
+        }
+
+        //throw new UnsupportedOperationException("TODO: sortByLenOrdered");
     }
 
     /**
@@ -120,7 +142,8 @@ public class MasterUtils
     public static int recBinSearch(ArrayList<String> alVals, String sSearch)
     {
         // TODO: write this method (read the Javadoc and HINTs above first)
-        throw new UnsupportedOperationException("TODO: recBinSearch");
+        return recBinSearch(alVals, sSearch, 0, alVals.size() - 1);
+        //throw new UnsupportedOperationException("TODO: recBinSearch");
     }
 
     /**
@@ -136,7 +159,31 @@ public class MasterUtils
     public static int recBinSearch(ArrayList<String> alVals, String sSearch, int nLow, int nHigh)
     {
         // TODO: write this method (read the Javadoc and HINTs above first)
-        throw new UnsupportedOperationException("TODO: recBinSearch");
+        int nMid = (nHigh + nLow) / 2;
+        //Base cases:
+        if (nLow > nHigh)
+        {
+            return -1;
+        }
+        if (alVals.get(nMid).equals(sSearch))
+        {
+            return nMid;
+        }
+        //recursive case
+        int nTest = alVals.get(nMid).compareTo(sSearch);
+        if (alVals.get(nMid).compareTo(sSearch) < 0)
+        {
+            nLow = nMid + 1;
+            return recBinSearch(alVals, sSearch, nLow, nHigh);
+        }
+        if (alVals.get(nMid).compareTo(sSearch) > 0)
+        {
+            nHigh = nMid - 1;
+            return recBinSearch(alVals, sSearch, nLow, nHigh);
+        }
+        return -1;
+//        throw new UnsupportedOperationException("TODO: recBinSearch");
+
     }
 
     /**
@@ -152,8 +199,22 @@ public class MasterUtils
      */
     public static int removeAll(ArrayList<String> alVals, String sTarget)
     {
+        int nCount = 0;
         // TODO: write this method (read the Javadoc and HINTs above first)
-        throw new UnsupportedOperationException("TODO: removeAll");
+        for (int i = 0; i < alVals.size();)
+        {
+            if (alVals.get(i).equals(sTarget))
+            {
+                alVals.remove(i);
+                nCount++;
+            }
+            else
+            {
+                i++;
+            }
+        }
+        return nCount;
+       //throw new UnsupportedOperationException("TODO: removeAll");
     }
 
     // =====================================================================
@@ -362,7 +423,20 @@ public class MasterUtils
     public static void mergeSort(int[] naVals)
     {
         // TODO: write this method (read the Javadoc and HINTs above first)
-        throw new UnsupportedOperationException("TODO: mergeSort");
+        //base case:
+        //if the length is equal to 0 or 1 the array is already sorted/has one element left (which means it is also sorted)
+        if (naVals.length == 0 || naVals.length == 1)
+        {
+            //Void methods can return, just do not put a value beside it
+            return;
+        }
+        //Split the array into two halfs
+        int[] naHalf1 = subArray(naVals, 0, naVals.length / 2);
+        int[] naHalf2 = subArray(naVals, naVals.length / 2, naVals.length);
+        mergeSort(naHalf1);
+        mergeSort(naHalf2);
+        merge(naHalf1, naHalf2, naVals);
+        //throw new UnsupportedOperationException("TODO: mergeSort");
     }
 
     // =====================================================================
