@@ -20,7 +20,8 @@ public class ScoreBoard
     public void addScore(int nTurns)
     {
         // TODO: write this method (read the Javadoc and HINTs above first)
-        throw new UnsupportedOperationException("TODO: addScore");
+        naScores = MasterUtils.append(naScores, nTurns);
+        //throw new UnsupportedOperationException("TODO: addScore");
     }
 
     /**
@@ -33,6 +34,18 @@ public class ScoreBoard
     public String top5()
     {
         // TODO: write this method (read the Javadoc and HINTs above first)
-        throw new UnsupportedOperationException("TODO: top5");
+        if (naScores.length == 0)
+        {
+            return "No escapes yet.\n";
+        }
+        MasterUtils.mergeSort(naScores);
+        int i = 0;
+        String sOutput = "";
+        while (i < 5 && i < naScores.length)
+        {
+            sOutput += String.format("%d. %d turns\n", i + 1, naScores[i++]);
+        }
+        return sOutput;
+        //throw new UnsupportedOperationException("TODO: top5");
     }
 }

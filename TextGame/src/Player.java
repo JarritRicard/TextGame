@@ -37,6 +37,21 @@ public class Player {
     public Player makeCheckpoint()
     {
         // TODO: write this method (read the Javadoc and HINTs above first)
-        throw new UnsupportedOperationException("TODO: makeCheckpoint");
+        Player copy = new Player();
+        copy.health = this.health;
+        copy.agility = this.agility;
+        copy.defense = this.defense;
+        copy.dex = this.dex;
+        copy.will = this.will;
+        copy.mind = this.mind;
+        copy.strength = this.strength;
+        copy.spiritResist = this.spiritResist;
+        copy.inventory = new ArrayList<>();
+        for (int i = 0; i < this.inventory.size(); i++)
+        {
+            copy.inventory.add(this.inventory.get(i));
+        }
+        return copy;
+        //throw new UnsupportedOperationException("TODO: makeCheckpoint");
     }
 }

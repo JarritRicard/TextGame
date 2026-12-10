@@ -50,7 +50,35 @@ public class Stats
     public void rank()
     {
         // TODO: write this method (read the Javadoc and HINTs above first)
-        throw new UnsupportedOperationException("TODO: rank");
+
+        int nUpper = naValues.length - 1;
+
+        while (nUpper > 0)
+        {
+            int nLowIndex = 0;
+            for (int i = 0; i <= nUpper; i++)
+            {
+                if (naValues[nLowIndex] > naValues[i])
+                {
+                    nLowIndex = i;
+                }
+            }
+            swap(naValues, nLowIndex, nUpper);
+            swap(saNames, nLowIndex, nUpper--);
+        }
+        //throw new UnsupportedOperationException("TODO: rank");
+    }
+    public void swap(int[] naVals, int nPos1, int nPos2)
+    {
+        int nTemp = naVals[nPos1];
+        naVals[nPos1] = naVals[nPos2];
+        naVals[nPos2] = nTemp;
+    }
+    public void swap(String[] saVals, int nPos1, int nPos2)
+    {
+        String sTemp = saVals[nPos1];
+        saVals[nPos1] = saVals[nPos2];
+        saVals[nPos2] = sTemp;
     }
 
     /** Prints "1. Health  100" style lines in the current order. */

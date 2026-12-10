@@ -64,9 +64,17 @@ public class MasterUtils
     {
         int alLength = alVals.size() - 1;
 
-        for (int i = 0; i < alLength; i++)
+        while (alLength > 0)
         {
-            //stopped here
+            int nLowIndex = 0;
+            for (int i = 0; i <= alLength; i++)
+            {
+                if (alVals.get(i).compareTo(alVals.get(nLowIndex)) < 0)
+                {
+                    nLowIndex = i;
+                }
+            }
+            swap(alVals, nLowIndex, alLength--);
         }
     }
 
@@ -453,7 +461,13 @@ public class MasterUtils
     public static int recDigitSum(int nVal)
     {
         // TODO: write this method (read the Javadoc and HINTs above first)
-        throw new UnsupportedOperationException("TODO: recDigitSum");
+        //Base Case:
+        if (nVal < 10)
+        {
+            return nVal;
+        }
+        return nVal % 10 + recDigitSum(nVal / 10);
+        //throw new UnsupportedOperationException("TODO: recDigitSum");
     }
 
     /**
@@ -466,7 +480,12 @@ public class MasterUtils
      */
     public static boolean isPalindrome(String sVal)
     {
+        if (sVal.length() == 1 || sVal.isEmpty())
+        {
+            return true;
+        }
         // TODO: write this method (read the Javadoc and HINTs above first)
-        throw new UnsupportedOperationException("TODO: isPalindrome");
+        return sVal.charAt(0) == sVal.charAt(sVal.length() - 1) && isPalindrome(sVal.substring(1, sVal.length() - 1));
+        //throw new UnsupportedOperationException("TODO: isPalindrome");
     }
 }
